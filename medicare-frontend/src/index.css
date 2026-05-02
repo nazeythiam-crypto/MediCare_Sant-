@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+
+  /* Primary: oasis teal */
+  --color-primary-50: #eefaf8;
+  --color-primary-100: #d5f3ed;
+  --color-primary-200: #b5e7de;
+  --color-primary-500: #1d9a8a;
+  --color-primary-600: #187d70;
+  --color-primary-700: #115f55;
+  
+  /* Secondary: warm sand */
+  --color-secondary-50: #fff9f1;
+  --color-secondary-100: #fcefdc;
+  --color-secondary-500: #d58a2f;
+  --color-secondary-600: #b87323;
+}
+
+:root {
+  --role-primary-50: #eefaf8;
+  --role-primary-100: #d5f3ed;
+  --role-primary-200: #b5e7de;
+  --role-primary-500: #1d9a8a;
+  --role-primary-600: #187d70;
+  --role-primary-700: #115f55;
+  --role-secondary-50: #fff9f1;
+  --role-secondary-100: #fcefdc;
+  --role-secondary-500: #d58a2f;
+  --role-secondary-600: #b87323;
+}
+
+/* Palette by role */
+:root[data-role-theme="admin"],
+:root[data-role-theme="responsable"] {
+  --role-primary-50: #eff6ff;
+  --role-primary-100: #dbeafe;
+  --role-primary-200: #bfdbfe;
+  --role-primary-500: #2563eb;
+  --role-primary-600: #1d4ed8;
+  --role-primary-700: #1e40af;
+  --role-secondary-50: #fff7ed;
+  --role-secondary-100: #ffedd5;
+  --role-secondary-500: #ea580c;
+  --role-secondary-600: #c2410c;
+}
+
+:root[data-role-theme="medecin"] {
+  --role-primary-50: #ecfeff;
+  --role-primary-100: #cffafe;
+  --role-primary-200: #a5f3fc;
+  --role-primary-500: #0891b2;
+  --role-primary-600: #0e7490;
+  --role-primary-700: #155e75;
+  --role-secondary-50: #f0fdfa;
+  --role-secondary-100: #ccfbf1;
+  --role-secondary-500: #0d9488;
+  --role-secondary-600: #0f766e;
+}
+
+:root[data-role-theme="infirmier"] {
+  --role-primary-50: #f0fdf4;
+  --role-primary-100: #dcfce7;
+  --role-primary-200: #bbf7d0;
+  --role-primary-500: #16a34a;
+  --role-primary-600: #15803d;
+  --role-primary-700: #166534;
+  --role-secondary-50: #ecfdf5;
+  --role-secondary-100: #d1fae5;
+  --role-secondary-500: #10b981;
+  --role-secondary-600: #059669;
+}
+
+:root[data-role-theme="radiologue"] {
+  --role-primary-50: #faf5ff;
+  --role-primary-100: #f3e8ff;
+  --role-primary-200: #e9d5ff;
+  --role-primary-500: #9333ea;
+  --role-primary-600: #7e22ce;
+  --role-primary-700: #6b21a8;
+  --role-secondary-50: #f5f3ff;
+  --role-secondary-100: #ede9fe;
+  --role-secondary-500: #8b5cf6;
+  --role-secondary-600: #7c3aed;
+}
+
+:root[data-role-theme="laborantin"] {
+  --role-primary-50: #fff7ed;
+  --role-primary-100: #ffedd5;
+  --role-primary-200: #fed7aa;
+  --role-primary-500: #ea580c;
+  --role-primary-600: #c2410c;
+  --role-primary-700: #9a3412;
+  --role-secondary-50: #fef3c7;
+  --role-secondary-100: #fde68a;
+  --role-secondary-500: #d97706;
+  --role-secondary-600: #b45309;
+}
+
+:root[data-role-theme="secretaire"] {
+  --role-primary-50: #fdf4ff;
+  --role-primary-100: #fae8ff;
+  --role-primary-200: #f5d0fe;
+  --role-primary-500: #c026d3;
+  --role-primary-600: #a21caf;
+  --role-primary-700: #86198f;
+  --role-secondary-50: #fff1f2;
+  --role-secondary-100: #ffe4e6;
+  --role-secondary-500: #e11d48;
+  --role-secondary-600: #be123c;
+}
+
+:root[data-role-theme="patient"] {
+  --role-primary-50: #f0f9ff;
+  --role-primary-100: #e0f2fe;
+  --role-primary-200: #bae6fd;
+  --role-primary-500: #0284c7;
+  --role-primary-600: #0369a1;
+  --role-primary-700: #075985;
+  --role-secondary-50: #f0fdfa;
+  --role-secondary-100: #ccfbf1;
+  --role-secondary-500: #14b8a6;
+  --role-secondary-600: #0d9488;
+}
+
+@layer base {
+  body {
+    @apply text-slate-800 antialiased selection:bg-primary-200 selection:text-primary-700;
+    --color-primary-50: var(--role-primary-50);
+    --color-primary-100: var(--role-primary-100);
+    --color-primary-200: var(--role-primary-200);
+    --color-primary-500: var(--role-primary-500);
+    --color-primary-600: var(--role-primary-600);
+    --color-primary-700: var(--role-primary-700);
+    --color-secondary-50: var(--role-secondary-50);
+    --color-secondary-100: var(--role-secondary-100);
+    --color-secondary-500: var(--role-secondary-500);
+    --color-secondary-600: var(--role-secondary-600);
+    background:
+      radial-gradient(1200px 500px at 10% -10%, rgba(213, 138, 47, 0.14), transparent 60%),
+      radial-gradient(900px 400px at 100% 0%, rgba(29, 154, 138, 0.15), transparent 50%),
+      #f9f7f3;
+  }
+
+  button {
+    @apply transition-colors duration-200;
+  }
+
+  input, select, textarea {
+    @apply rounded-xl border-slate-200;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-2xl border border-white/50 shadow-[0_8px_30px_rgb(0,0,0,0.06)];
+  }
+  
+  .premium-shadow {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  }
+
+  .btn-premium {
+    @apply relative overflow-hidden transition-all duration-300 active:scale-95 shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 hover:-translate-y-0.5;
+  }
+
+  .medicare-shell {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.72));
+  }
+
+  .medicare-card {
+    background: #fffdf9;
+    border: 1px solid #f0e6d6;
+    box-shadow: 0 10px 30px rgba(63, 48, 24, 0.08);
+  }
+
+  .medicare-accent-line {
+    height: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #1d9a8a, #d58a2f);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Humanize text style across existing dashboards */
+[class~="uppercase"] {
+  text-transform: none !important;
+}
+
+[class~="capitalize"] {
+  text-transform: none !important;
+}
+
+[class*="tracking-"] {
+  letter-spacing: normal !important;
+}
+
+[class~="font-black"] {
+  font-weight: 700 !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
+
+/* Print Styles for Ordonnance */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-section, #print-section * {
+    visibility: visible;
+  }
+  #print-section {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 1.5cm;
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

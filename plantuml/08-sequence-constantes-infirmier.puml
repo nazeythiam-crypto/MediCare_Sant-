@@ -1,0 +1,20 @@
+@startuml
+actor Infirmier as I
+participant Frontend as F
+participant API
+participant ConstanteController as C
+database "Base de données" as DB
+
+I -> F: Saisit patient, température, tension, etc.
+F -> API: POST /api/constantes {patient_id, temperature, tension_arterielle, frequence_cardiaque, glycemie}
+note over API
+Bearer token (infirmier_id)
+end note
+API -> C: createConstante(req)
+C -> DB: Utilisateur.findByPk(infirmier_id) -> structure_id
+C -> DB: ConstanteInfirmiere.create(patient_id, infirmier_id, structure_id, ...)
+DB --> C: constante
+C --> API: 201 constante
+API --> F: 201
+F --> I: Constantes enregistrées
+@enduml

@@ -1,0 +1,29 @@
+@startuml
+actor "Secrétaire" as S
+participant Frontend as F
+participant API
+participant NotificationController as N
+database "Base de données" as DB
+participant "Twilio API" as Twilio
+
+S -> F: Sélectionne patient et saisit message
+F -> API: POST /api/notifications {patient_id, type, message}
+API -> N: createNotification(req)
+N -> DB: Patient.findByPk(patient_id).include(Utilisateur)
+DB --> N: patient (telephone ou telephone_urgence)
+N -> N: Valide format numéro Mauritanie
+N -> Twilio: sendInternationalSMS(phone, message)
+
+alt Twilio configuré
+  Twilio --> N: success
+  N -> DB: NotificationSMS.create(statut: 'envoye')
+else Twilio non configuré
+  N -> N: Simulation (log)
+  N -> DB: NotificationSMS.create(statut: 'envoye')
+end
+
+DB --> N: notification
+N --> API: 201 {notification}
+API --> F: 201
+F --> S: SMS envoyé
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+actor "Secrétaire" as S
+participant Frontend as F
+participant API
+participant PaiementController as P
+participant "Mobile Money API" as MM
+database "Base de données" as DB
+
+S -> F: Saisit patient, montant, mode paiement
+F -> API: POST /api/paiements {patient_id, structure_id, montant, mode_paiement}
+API -> P: createPaiement(req)
+
+alt Mode = espèces
+  P -> DB: Paiement.create(...)
+  DB --> P: paiement
+  P --> API: 201 paiement
+else Mode = Mobile Money
+  P -> P: Valide numéro téléphone
+  P -> MM: initiateMobileMoneyPayment(phone, montant)
+  MM --> P: {transaction_id}
+  P -> DB: Paiement.create(..., reference_transaction)
+  DB --> P: paiement
+  P --> API: 201 {message, paiement}
+end
+
+API --> F: 201
+F --> S: Paiement enregistré
+@enduml

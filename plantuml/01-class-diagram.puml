@@ -1,0 +1,205 @@
+@startuml
+' Vue conceptuelle + tables Sequelize (medicare-backend/models).
+' Régénérer diagrammedeclasse.png : plantuml -tpng plantuml/01-class-diagram.puml
+hide circle
+skinparam classAttributeIconSize 0
+
+class Structure {
+  id: int
+  nom: string
+  type: enum(cabinet, clinique, hopital)
+  adresse: string
+  ville: string
+  telephone: string
+  email: string
+  logo: string
+  created_at: datetime
+}
+
+abstract class Utilisateur {
+  id: int
+  nom: string
+  prenom: string
+  email: string
+  mot_de_passe: string
+  role: enum(admin, responsable, medecin, infirmier, radiologue, laborantin, secretaire, patient)
+  telephone: string
+  structure_id: int
+  reset_token: string
+  reset_token_expires: datetime
+  created_at: datetime
+}
+
+note right of Utilisateur
+  **Spécialisation par rôle** : en base, un seul
+  type ``utilisateurs`` avec discriminant ``role``.
+end note
+
+class Patient {
+  id: int
+  utilisateur_id: int
+  structure_id: int
+  date_naissance: date
+  genre: enum(M, F, Autre)
+  adresse: string
+  origine_geographique: string
+  religion: string
+  telephone_urgence: string
+  created_at: datetime
+}
+
+Patient --|> Utilisateur
+
+class MedecinDisponibilite {
+  id: int
+  medecin_id: int
+  jour_semaine: tinyint
+  heure_debut: time
+  heure_fin: time
+}
+
+class RendezVous {
+  id: int
+  patient_id: int
+  medecin_id: int
+  structure_id: int
+  date_heure: datetime
+  statut: enum(confirme, annule, termine)
+  motif: string
+  notification_envoyee: bool
+  created_at: datetime
+}
+
+class DossierMedical {
+  id: int
+  patient_id: int
+  structure_id: int
+  numero_dossier: string
+  medecin_traitant_id: int
+  date_entree: date
+  date_sortie: date
+  diagnostic_entree: string
+  diagnostic_sortie: string
+  groupe_sanguin: enum(A+, A-, B+, B-, AB+, AB-, O+, O-)
+  allergies: string
+  antecedents: string
+  maladies_chroniques: string
+  histoire_maladie: string
+  examen_physique_appareils: string
+  resume_syndromique: string
+  date_creation: datetime
+}
+
+class Consultation {
+  id: int
+  rendez_vous_id: int
+  dossier_medical_id: int
+  diagnostic: string
+  observations: string
+  ordonnance: string
+  date_consultation: datetime
+}
+
+abstract class Examen {
+  id: int
+  patient_id: int
+  medecin_id: int
+  structure_id: int
+  dossier_medical_id: int
+  consultation_id: int
+  statut: enum(demandee, en_cours, terminee)
+  date_demande: datetime
+  date_resultat: datetime
+}
+
+class Analyse {
+  type_analyse: string
+  resultat: string
+  commentaire: string
+}
+
+class Imagerie {
+  type_examen: enum(radiographie, echographie, scanner, irm)
+  compte_rendu: string
+  image_url: string
+}
+
+Analyse --|> Examen
+Imagerie --|> Examen
+
+class ConstanteInfirmiere {
+  id: int
+  patient_id: int
+  infirmier_id: int
+  structure_id: int
+  temperature: decimal
+  tension_arterielle: string
+  frequence_cardiaque: int
+  diurese: string
+  poids: decimal
+  taille: decimal
+  glycemie: decimal
+  date_mesure: datetime
+}
+
+class EvolutionJournaliere {
+  id: int
+  dossier_medical_id: int
+  date_evolution: date
+  contenu: string
+  auteur_id: int
+  created_at: datetime
+}
+
+class Paiement {
+  id: int
+  patient_id: int
+  structure_id: int
+  montant: decimal
+  mode_paiement: enum(especes, bankily, masrvi, sedad)
+  reference_transaction: string
+  date_paiement: datetime
+}
+
+class Notification <<notifications_sms>> {
+  id: int
+  patient_id: int
+  type: enum(confirmation, rappel, resultat, annulation)
+  message: string
+  date_envoi: datetime
+  statut: enum(envoye, echoue)
+}
+
+note bottom of Notification
+  Entité **Notification** : persistance dans ``notifications_sms``.
+end note
+
+Structure "1" --> "*" Utilisateur : structure_id
+Structure "1" --> "*" Patient : structure_id
+Structure "1" --> "*" RendezVous : structure_id
+Structure "1" --> "*" DossierMedical : structure_id
+Structure "1" --> "*" Paiement : structure_id
+Structure "1" --> "*" Examen : structure_id
+Structure "1" --> "*" ConstanteInfirmiere : structure_id
+
+Utilisateur "1" --> "*" MedecinDisponibilite : medecin_id
+
+Patient "1" --> "*" RendezVous : patient_id
+Patient "1" --> "*" DossierMedical : patient_id
+Patient "1" --> "*" Examen : patient_id
+Patient "1" --> "*" ConstanteInfirmiere : patient_id
+Patient "1" --> "*" Paiement : patient_id
+Patient "1" --> "*" Notification : patient_id
+
+Utilisateur "1" --> "*" RendezVous : medecin_id
+Utilisateur "1" --> "*" Examen : medecin_id
+Utilisateur "1" --> "*" ConstanteInfirmiere : infirmier_id
+Utilisateur "1" --> "*" DossierMedical : medecin_traitant_id
+Utilisateur "1" --> "*" EvolutionJournaliere : auteur_id
+
+RendezVous "1" --> "0..1" Consultation : rendez_vous_id
+DossierMedical "1" --> "*" Consultation : dossier_medical_id
+Consultation "1" --> "*" Examen : consultation_id
+DossierMedical "1" --> "*" Examen : dossier_medical_id
+DossierMedical "1" --> "*" EvolutionJournaliere : dossier_medical_id
+@enduml

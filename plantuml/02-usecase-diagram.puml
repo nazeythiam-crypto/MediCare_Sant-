@@ -1,0 +1,114 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor Patient as P
+actor Admin as A
+actor Responsable as R
+actor "Médecin" as M
+actor "Secrétaire" as S
+actor Infirmier as I
+actor Radiologue as X
+actor Laborantin as L
+
+rectangle Authentification {
+  usecase "S'inscrire" as UC1
+  usecase "Se connecter" as UC2
+  usecase "Modifier son profil" as UC3
+}
+
+rectangle GestionAdministrative {
+  usecase "Gérer les structures" as UC4
+  usecase "Gérer les utilisateurs" as UC5
+  usecase "Voir les statistiques" as UC6
+}
+
+rectangle GestionPatients {
+  usecase "Gérer les patients" as UC7
+}
+
+rectangle RendezVous {
+  usecase "Prendre rendez-vous" as UC8
+  usecase "Créer rendez-vous" as UC9
+  usecase "Modifier/Annuler rendez-vous" as UC10
+}
+
+rectangle Consultations {
+  usecase "Créer une consultation" as UC11
+  usecase "Voir les consultations" as UC12
+}
+
+rectangle Dossiers {
+  usecase "Gérer dossiers médicaux" as UC13
+}
+
+rectangle Analyses {
+  usecase "Demander une analyse" as UC14
+  usecase "Saisir résultats analyse" as UC15
+}
+
+rectangle Imagerie {
+  usecase "Demander imagerie" as UC16
+  usecase "Rédiger compte rendu imagerie" as UC17
+}
+
+rectangle Constantes {
+  usecase "Enregistrer constantes vitales" as UC18
+}
+
+rectangle Paiements {
+  usecase "Enregistrer paiement" as UC19
+  usecase "Voir ses paiements" as UC20
+}
+
+rectangle Notifications {
+  usecase "Envoyer notification SMS" as UC21
+}
+
+P --> UC1
+P --> UC2
+P --> UC3
+P --> UC8
+P --> UC12
+P --> UC20
+
+A --> UC2
+A --> UC3
+A --> UC4
+A --> UC5
+A --> UC6
+
+R --> UC2
+R --> UC3
+R --> UC4
+R --> UC5
+R --> UC6
+
+M --> UC2
+M --> UC3
+M --> UC11
+M --> UC12
+M --> UC13
+M --> UC14
+M --> UC16
+
+S --> UC2
+S --> UC3
+S --> UC7
+S --> UC9
+S --> UC10
+S --> UC19
+S --> UC21
+
+I --> UC2
+I --> UC3
+I --> UC18
+
+X --> UC2
+X --> UC3
+X --> UC17
+
+L --> UC2
+L --> UC3
+L --> UC15
+@enduml

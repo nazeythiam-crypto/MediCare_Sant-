@@ -1,0 +1,21 @@
+@startuml
+actor Patient as P
+participant Frontend as F
+participant API
+participant RendezVousController as RV
+database "Base de données" as DB
+
+P -> F: Remplit formulaire (date, motif, médecin, structure)
+F -> F: Récupère patient_id (utilisateur connecté)
+F -> API: POST /api/rendez-vous {patient_id, medecin_id, structure_id, date_heure, motif}
+note over API
+Bearer token
+end note
+API -> RV: createRendezVous(req)
+RV -> DB: RendezVous.create(...)
+DB --> RV: rendezVous
+RV --> API: 201 rendezVous
+API --> F: 201
+F -> F: Rafraîchit la liste
+F --> P: Confirmation
+@enduml

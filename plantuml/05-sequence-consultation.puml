@@ -1,0 +1,21 @@
+@startuml
+actor "Médecin" as M
+participant Frontend as F
+participant API
+participant ConsultationController as C
+database "Base de données" as DB
+
+M -> F: Sélectionne RDV et saisit diagnostic/observations
+F -> API: POST /api/consultations {rendez_vous_id, diagnostic, observations}
+API -> C: createConsultation(req)
+C -> DB: RendezVous.findByPk(rendez_vous_id)
+DB --> C: rdv
+C -> DB: DossierMedical.findOne(patient, structure)
+DB --> C: dossier
+C -> DB: Consultation.create(...)
+C -> DB: rdv.update({statut: 'termine'})
+DB --> C: ok
+C --> API: 201 consultation
+API --> F: 201
+F --> M: Consultation créée, RDV terminé
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+actor Utilisateur as U
+participant Frontend as F
+participant "API Backend" as API
+participant AuthController as Auth
+database "Base de données" as DB
+
+U -> F: Saisit email + mot de passe
+F -> API: POST /api/auth/login {email, mot_de_passe}
+API -> Auth: login(req)
+Auth -> DB: findOne(Utilisateur par email)
+DB --> Auth: utilisateur
+Auth -> Auth: bcrypt.compare(mot_de_passe)
+
+alt Mot de passe valide
+  Auth -> Auth: jwt.sign({id, role, ...})
+  Auth --> API: {token, utilisateur}
+  API --> F: 200 {token, utilisateur}
+  F -> F: localStorage.setItem(token, user)
+  F -> F: Redirection vers dashboard
+else Mot de passe invalide
+  Auth --> API: 401
+  API --> F: 401 {message}
+  F --> U: Affiche erreur
+end
+@enduml

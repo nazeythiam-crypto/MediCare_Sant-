@@ -1,0 +1,52 @@
+# Plan d'implémentation : Frontend MediCare Pro
+
+L'API backend étant fonctionnelle, la prochaine étape logique est de construire l'interface utilisateur (Frontend) pour que tous les acteurs de la plateforme puissent interagir.
+
+## 1. Stack Technologique Proposée
+- **Framework** : React avec Vite (rapide, moderne, correspond au port 5173 autorisé par votre configuration CORS).
+- **Routage** : React Router DOM.
+- **Requêtes HTTP** : Axios (pour communiquer avec `http://localhost:5000/api`).
+- **Stylisation** : Tailwind CSS (design épuré, responsive et moderne).
+- **Gestion d'état** : Zustand ou Context API (pour gérer la session de tous les types d'utilisateurs).
+
+## 2. Les Acteurs du Système (Rôles)
+Le backend définit plusieurs rôles. Le frontend s'adaptera pour afficher un espace dédié ou des permissions spécifiques à chaque acteur :
+- **👨‍⚕️ Médecin** : Gestion des consultations, dossiers médicaux, prescriptions, plannings.
+- **🤒 Patient** : Prise de rendez-vous, consultation de son dossier médical et de ses résultats.
+- **🛡️ Admin** : Super-utilisateur gérant la plateforme globale (utilisateurs, structures).
+- **🏢 Responsable** : Gestionnaire d'une structure médicale spécifique.
+- **🩺 Infirmier** : Saisie et suivi des constantes vitales (température, tension, etc.) des patients.
+- **🩻 Radiologue** : Ajout et gestion des examens d'imagerie médicale.
+- **🔬 Laborantin** : Saisie et gestion des résultats d'analyses biologiques.
+- **🏥 Secrétaire** : Accueil, gestion des rendez-vous et facturation/paiements.
+
+## 3. Structure du Projet Frontend
+Le projet sera créé dans un dossier `medicare-frontend` (au même niveau que le backend).
+
+```text
+medicare-frontend/
+├── src/
+│   ├── assets/          # Images, logos, etc.
+│   ├── components/      # Composants partagés (Navbar, Sidebar dynamique selon le rôle)
+│   ├── context/         # AuthContext (gestion de la connexion et des rôles)
+│   ├── pages/           # Pages triées par espace
+│   │   ├── auth/        # Login, Register
+│   │   ├── patient/     # Dashboard patient (Rendez-vous, Dossier)
+│   │   ├── medecin/     # Dashboard médecin
+│   │   ├── admin/       # Dashboard admin global
+│   │   ├── personnel/   # Interfaces partagées ou spécifiques (Infirmier, Radiologue, Laborantin)
+│   │   └── secretaire/  # Dashboard accueil/caisse
+│   ├── services/        # Fonctions d'appel API (api.js) interceptant les tokens
+│   └── App.jsx          # Configuration des routes par rôle
+```
+
+## 4. Étapes de développement (Phase 1)
+1. **Initialisation** du projet Vite + React dans `medicare-frontend`.
+2. **Configuration partagée** : Tailwind CSS, React Router, utilitaire Axios.
+3. **Mise en place de l'Authentification Multi-rôles** : 
+   - Page de connexion universelle.
+   - Redirection dynamique vers le bon Dashboard selon le rôle (`admin`, `infirmier`, `laborantin`, etc.).
+   - Protection des routes (Guards).
+
+> [!NOTE]
+> Est-ce que cette structuration prenant en compte **tous** les acteurs vous convient pour démarrer la Phase 1 ?

@@ -1,0 +1,162 @@
+﻿  console.log
+    [dotenv@17.3.1] injecting env (23) from .env -- tip: ΓÜÖ∩╕Å  enable debug logging with { debug: true }
+
+      at _log (node_modules/dotenv/lib/main.js:139:11)
+
+  console.log
+    [dotenv@17.3.1] injecting env (0) from .env -- tip: ΓÜÖ∩╕Å  override existing env vars with { override: true }
+
+      at _log (node_modules/dotenv/lib/main.js:139:11)
+
+  console.log
+    [dotenv@17.3.1] injecting env (0) from .env -- tip: ΓÜÖ∩╕Å  override existing env vars with { override: true }
+
+      at _log (node_modules/dotenv/lib/main.js:139:11)
+
+node.exe : 
+(node:19680) [DEP0169] 
+DeprecationWarning: 
+`url.parse()` behavior 
+is not standardized 
+and prone to errors 
+that have security 
+implications. Use the 
+WHATWG URL API 
+instead. CVEs are not 
+issued for 
+`url.parse()` 
+vulnerabilities.
+Au caractère Ligne:1 : 
+1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo 
+...
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: ((node:19680)    
+ [D...ulnerabilitie    
+s.:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+(Use `node 
+--trace-deprecation 
+...` to show where the 
+warning was created)
+(node:19680) [DEP0170] 
+DeprecationWarning: 
+The URL 
+sqlite::memory: is 
+invalid. Future 
+versions of Node.js 
+will throw an error.
+FAIL tests/rendezVous.t
+est.js
+  RendezVous API 
+Security
+    ΓêÜ devrait 
+emp├¬cher un patient 
+de cr├⌐er un RDV pour 
+un autre patient (403) 
+(2 ms)
+    ├ù devrait 
+retourner 401 si un 
+utilisateur non 
+authentifi├⌐ essaie de 
+lister les RDVs (34 ms)
+
+  ΓùÅ RendezVous API 
+Security ΓÇ║ devrait 
+retourner 401 si un 
+utilisateur non 
+authentifi├⌐ essaie de 
+lister les RDVs
+
+    expect(received).to
+Be(expected) // 
+Object.is equality
+
+    Expected: 400
+    Received: 401
+
+    [0m [90m 24 
+|[39m     
+it([32m'devrait 
+retourner 401 si un 
+utilisateur non 
+authentifi├⌐ essaie de 
+lister les 
+RDVs'[39m[33m,[39m 
+[36masync[39m () 
+[33m=>[39m {
+     [90m 25 |[39m   
+      [36mconst[39m 
+response [33m=[39m 
+[36mawait[39m request
+(app)[33m.[39m[36mge
+t[39m([32m'/api/rende
+z-vous'[39m)[33m;[39
+m
+    [31m[1m>[22m[39
+m[90m 26 |[39m       
+  expect(response[33m.
+[39mstatusCode)[33m.
+[39mtoBe([35m400[39m)
+[33m;[39m [90m// 
+Bad Request ou 
+Unauthorized selon 
+authMiddleware[39m
+     [90m    |[39m   
+                       
+           
+[31m[1m^[22m[39m
+     [90m 27 |[39m   
+  })[33m;[39m
+     [90m 28 |[39m 
+})[33m;[39m
+     [90m 29 
+|[39m[0m
+
+      at Object.toBe (t
+ests/rendezVous.test.js
+:26:37)
+
+  console.log
+    [dotenv@17.3.1] injecting env (23) from .env -- tip: ΓÜÖ∩╕Å  write to custom object with { processEnv: myObject }
+
+      at _log (node_modules/dotenv/lib/main.js:139:11)
+
+  console.log
+    [dotenv@17.3.1] injecting env (0) from .env -- tip: ≡ƒñû agentic secret storage: https://dotenvx.com/as2
+
+      at _log (node_modules/dotenv/lib/main.js:139:11)
+
+  console.log
+    [dotenv@17.3.1] injecting env (0) from .env -- tip: ΓÜÖ∩╕Å  write to custom object with { processEnv: myObject }
+
+      at _log (node_modules/dotenv/lib/main.js:139:11)
+
+PASS tests/auth.test.js
+  Auth Routes
+    ΓêÜ should return 
+400 for invalid login 
+(21 ms)
+    ΓêÜ should return 
+200 for valid login 
+(24 ms)
+
+Test Suites: 1 failed, 
+1 passed, 2 total
+Tests:       1 failed, 
+3 passed, 4 total
+Snapshots:   0 total
+Time:        2.527 s
+Ran all test suites.
